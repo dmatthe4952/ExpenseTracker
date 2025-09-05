@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id("org.springframework.boot") version "3.5.4"
+    id("io.spring.dependency-management") version "1.1.6"
+}
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+group = 'com.trtechapp'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+    dependencies {
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.postgresql:postgresql'
+    //runtimeOnly 'com.h2database:h2'
+    // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
+    // implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.19.2'
+    implementation 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor('org.projectlombok:lombok:1.18.38')
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6' // For JSON serialization
+// https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-web
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}
